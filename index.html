@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RenderBox · Creative workflow platform</title>
+<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+<div id="pre"><svg class="cube" viewBox="0 0 100 100" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round"><path d="M50 10 86 30v40L50 90 14 70V30Z"/><path d="M14 30l36 20 36-20M50 50v40"/></svg><div class="mask"><span class="wm" id="wm" aria-label="RenderBox"></span></div></div>
+<header id="hd" hidden><div class="brand"><svg viewBox="0 0 100 100" width="26" fill="none" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"><path d="M50 10 86 30v40L50 90 14 70V30Z"/><path d="M14 30l36 20 36-20M50 50v40"/></svg><b>RenderBox</b></div>
+<nav id="tabs" hidden><button data-role="videographer">Videographer</button><button data-role="editor">Video Editor</button><button data-role="pr">PR &amp; Marketing</button></nav>
+<div class="row"><span id="who" class="muted small"></span><button id="out" class="btn ghost small">Log out</button></div></header>
+<main>
+<section id="login" class="view on"><form id="form" class="card auth" novalidate><h2 id="at">Welcome back</h2><p class="muted small" id="as">Sign in to your RenderBox workspace.</p>
+<label class="small muted" for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="you@studio.com">
+<label class="small muted" for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+<div id="err" class="small bad" hidden></div><button class="btn pri" id="go">Sign in</button>
+<div class="row between"><button type="button" class="btn ghost small" id="tog">Create account</button><button type="button" class="btn ghost small" id="demo">Fill Demo Creator</button></div></form></section>
+
+<section id="roles" class="view"><div class="ttl"><h2>Who are you?</h2><p class="muted">Pick a workspace. You can switch any time from the top bar.</p></div><div class="roles">
+<button class="role" data-role="videographer"><h3>Videographer</h3><p>Upload RAW shoots, generate lightweight web proxies &amp; share camera dailies</p></button>
+<button class="role" data-role="editor"><h3>Video Editor</h3><p>Fast 1GB proxy client review, frame-accurate timestamp comments &amp; 4K approval lock</p></button>
+<button class="role" data-role="pr"><h3>PR &amp; Digital Marketer</h3><p>Distribute press kits, track media opens &amp; measure campaign reach</p></button></div></section>
+
+<section id="app" class="view">
+<div id="w-videographer" class="ws" hidden>
+ <div class="card"><h3>RAW to web proxy</h3><div id="drop" class="drop" tabindex="0"><p><b>Drop a RAW clip here</b> or click to browse</p><p class="muted small">A lightweight web proxy is built in your browser (simulated).</p><button id="sim" class="btn ghost small" data-f="Proxy Upload">Simulate 40 GB RAW</button><input id="file" type="file" accept="video/*" hidden></div>
+ <div id="job" hidden><div class="row between"><span id="jobName" class="small"></span><span id="jobPct" class="mono small"></span></div><div class="prog"><i id="jobBar"></i></div><div id="jobTxt" class="mono small muted"></div></div></div>
+ <div class="pgrid" id="pcards"></div></div>
+
+<div id="w-editor" class="ws" hidden><div class="grid"><div>
+ <div class="card player"><div class="vwrap"><video id="vid" preload="metadata" crossorigin="anonymous" playsinline></video><div id="verr" class="verr" hidden>Sample video couldn't load. Use “Load your own video”.</div></div>
+ <div id="bar"><div id="fill"></div><div id="pins"></div></div>
+ <div class="ctrl"><button id="play" class="ic" title="Play / pause (Space)">▶</button><button id="prev" class="ic" title="Back 1 frame (←)">⏮</button><button id="next" class="ic" title="Forward 1 frame (→)">⏭</button>
+ <span class="tc mono"><b id="tcNow">00:00:00:00</b> / <span id="tcDur">00:00:00:00</span></span><span class="sp"></span>
+ <select id="speed" title="Playback speed"><option>0.5</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select>
+ <span class="badge q mono">1080p Proxy • 1.0 GB</span><label class="btn ghost small">Load your own video<input id="local" type="file" accept="video/*" hidden></label></div></div>
+ <div class="card approve"><div><div class="muted small">Client cut v3</div><span id="stat" class="badge"></span></div>
+ <div class="acts"><button id="ok" class="btn good" data-f="Approve Cut">Approve Cut</button><button id="dl" class="btn ghost" data-f="Download Original 4K" disabled>🔒 Download Original 4K (40 GB)</button><button id="unok" class="btn ghost small">Undo approval</button></div><div id="chk" class="chk mono" hidden></div></div></div>
+ <aside class="card cm"><h3>Feedback <span id="cnt" class="badge"></span></h3><div id="list"></div>
+ <div class="compose"><textarea id="txt" rows="3" placeholder="Pause anywhere, then type your note…"></textarea><div class="row"><input id="auth" value="Client" aria-label="Your name"><button id="post" class="btn pri" data-f="Timestamped Comment">Post at 00:00:00:00</button></div></div></aside></div></div>
+
+<div id="w-pr" class="ws" hidden><div class="row between wrap"><div class="ttl" style="margin:0"><h2>Press kits</h2><p class="muted small">Share tracked links with journalists and clients.</p></div><button id="newkit" class="btn pri" data-f="New Press Kit">New press kit</button></div><div class="pgrid" id="kits" style="margin-top:16px"></div></div>
+</section>
+
+<section id="owner" class="view"><div class="ttl"><h2>Master analytics</h2><p class="muted small">Private owner view. Updates live.</p></div><div id="oerr" class="small bad" hidden></div>
+<div class="metrics k4" id="mx"></div>
+<div class="card"><h3>Role popularity</h3><div class="split"><div id="donut" class="donut"></div><div class="lg" id="roleLg"></div></div></div>
+<div class="card"><h3>Feature click engagement</h3><div class="tw"><table><thead><tr><th>Feature</th><th>Clicks</th><th style="width:45%">Share</th></tr></thead><tbody id="feat"></tbody></table></div></div>
+<div class="card"><div class="row between wrap" style="margin:0 0 10px"><h3 style="margin:0">Live activity audit</h3><div class="row" style="margin:0"><button id="csv" class="btn ghost small">Export CSV</button><button id="reset" class="btn ghost small">Reset Demo Data</button></div></div><div class="feed" id="feed"></div></div></section>
+</main><div id="toast"></div>
+<script src="supabase-config.js"></script><script src="app.js"></script></body></html>
